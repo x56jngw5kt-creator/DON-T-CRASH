@@ -1,33 +1,32 @@
-# ClassWiz CW-inspired Scientific Calculator
+# Don't Crash — Arcade Traffic
 
-A responsive, physical-style scientific calculator web project built with HTML, CSS and vanilla JavaScript. It runs locally and can be deployed to GitHub Pages.
+A mobile-friendly, pixel-art traffic dodging game made with vanilla HTML, CSS and JavaScript. No external libraries or assets are required.
 
-## Run
-Open `index.html` in a modern browser. No build tools or dependencies are required. The Google Font is optional; the system falls back to standard fonts when offline.
+## Run locally
+Open `index.html` in a browser. For the best experience, use a local server:
+```bash
+python3 -m http.server 8000
+```
+Then visit `http://localhost:8000`.
 
-## GitHub Pages
-1. Create a repository named `fx991cw-calculator`.
-2. Upload `index.html`, `style.css`, `calculator.js`, and this README to the repository root.
+## Publish with GitHub Pages
+1. Create a new GitHub repository (for example, `dont-crash`).
+2. Upload **all files in this folder** to the repository root.
 3. Open **Settings → Pages**.
-4. Choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-5. Open the published Pages URL after deployment finishes.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select `main` and `/ (root)`, then Save.
+6. Wait for GitHub Pages to publish your site.
 
-## Implemented in this first version
-- Physical-style calculator shell and responsive keypad
-- Natural expression entry and scientific functions: sin, cos, tan, inverse trig, hyperbolic, log, ln, square root, powers, factorial, percentage, constants π and e
-- DEG / RAD / GRAD angle modes
-- Ans and independent M memory
-- Calculation history, number formats and thousands separator
-- Complex magnitude/argument helper
-- Base-N converter
-- Statistics summary (count, mean, population standard deviation, min, max)
-- Function table generator
-- Quadratic equation solver
-- Ratio simplifier
-- Binomial probability
-- Keyboard support and light/dark page theme
+## Controls
+- Touch: drag on the road or use the steering slider.
+- Keyboard: Left / Right arrows or A / D.
+- Space: pause / resume.
 
-## Roadmap / limitations
-This is an original, evolving implementation inspired by the physical ClassWiz-style workflow. It is **not** a full replacement for every feature of the Casio fx-991CW and does not claim feature parity with all 540+ advertised functions. Matrix, vector, inequality, spreadsheet, and several advanced equation/distribution workflows are planned for later versions. The current parser uses JavaScript floating-point arithmetic, not the calculator's exact internal numerical engine.
+## Included
+- Endless traffic and gradually increasing difficulty
+- Score, best score (saved in browser), and speed display
+- Touch, pointer and keyboard controls
+- Pause, restart and simple sound effects
+- Canvas-rendered pixel-style cars and road; no asset downloads needed
 
-Independent educational project. Not affiliated with or endorsed by Casio. Casio and ClassWiz are trademarks of their respective owner.
+This is an original implementation inspired by the supplied gameplay reference, not a copy of the original game's code or artwork.
