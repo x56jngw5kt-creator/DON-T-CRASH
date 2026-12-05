@@ -1,29 +1,44 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <meta name="theme-color" content="#101820" />
-  <title>Urban Drive — Open World Prototype</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101827">
+  <title>Don't Crash — Arcade Traffic</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="loading"><div class="loader"></div><b>URBAN DRIVE</b><span>Preparing the city…</span></div>
-  <canvas id="game"></canvas>
-  <div id="hud">
-    <div class="brand"><span class="brand-mark">U</span><span>URBAN DRIVE<small>OPEN WORLD PROTOTYPE</small></span></div>
-    <div class="top-right"><div class="clock" id="clock">08:00</div><div class="weather">☀ CLEAR</div></div>
-    <div class="mission"><small>FREE ROAM</small><strong>Explore the city</strong><span>Drive, walk and discover</span></div>
-    <div class="status"><span class="dot"></span><span id="mode">ON FOOT</span><span class="separator">|</span><span id="speed">0 KM/H</span></div>
-    <div class="help" id="help"><b>WASD</b> Move &nbsp; <b>SHIFT</b> Run &nbsp; <b>E</b> Enter / exit car &nbsp; <b>Mouse</b> Look</div>
-    <button id="dayButton" title="Change time of day">☼ <span>TIME</span></button>
-  </div>
-  <div id="crosshair"></div>
-  <div id="mobileControls">
-    <div class="pad"><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div>
-    <div class="actions"><button data-key="shift">RUN</button><button id="mobileEnter">ENTER</button></div>
-  </div>
-  <div id="toast"></div>
-  <script type="module" src="game.js"></script>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">DC</span><div><strong>DON'T CRASH</strong><small>ARCADE TRAFFIC</small></div></div>
+      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♫</button>
+    </header>
+    <section class="hud">
+      <div><small>DISTANCE</small><strong id="score">0 m</strong></div>
+      <div><small>BEST</small><strong id="best">0 m</strong></div>
+      <div><small>SPEED</small><strong id="speed">1.0×</strong></div>
+    </section>
+    <section class="game-wrap">
+      <canvas id="game" width="360" height="620" aria-label="Don't Crash game"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <div class="eyebrow">HIGHWAY SURVIVAL</div>
+          <h1 id="overlayTitle">DON'T<br><span>CRASH!</span></h1>
+          <p id="overlayText">Dodge the traffic. How far can you go?</p>
+          <div class="car-preview"><span>🚘</span></div>
+          <button id="startBtn" class="primary">START DRIVING <b>▶</b></button>
+          <p class="hint">Drag the blue slider or use ← → keys</p>
+        </div>
+      </div>
+      <button id="pauseBtn" class="pause" aria-label="Pause" hidden>Ⅱ</button>
+    </section>
+    <section class="controls">
+      <div class="control-label"><span>STEERING</span><span>← MOVE →</span></div>
+      <input id="steer" type="range" min="0" max="100" value="50" aria-label="Steering control">
+      <div class="control-foot"><span>LEFT</span><span>RIGHT</span></div>
+    </section>
+    <footer><span>●</span> A tiny arcade challenge <span class="footer-right">BUILT FOR THE OPEN ROAD</span></footer>
+  </main>
+  <script src="game.js"></script>
 </body>
 </html>
