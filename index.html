@@ -1,44 +1,107 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#101827">
-  <title>Don't Crash — Arcade Traffic</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#15191e">
+<title>ClassWiz CW — Scientific Calculator</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark">DC</span><div><strong>DON'T CRASH</strong><small>ARCADE TRAFFIC</small></div></div>
-      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♫</button>
-    </header>
-    <section class="hud">
-      <div><small>DISTANCE</small><strong id="score">0 m</strong></div>
-      <div><small>BEST</small><strong id="best">0 m</strong></div>
-      <div><small>SPEED</small><strong id="speed">1.0×</strong></div>
-    </section>
-    <section class="game-wrap">
-      <canvas id="game" width="360" height="620" aria-label="Don't Crash game"></canvas>
-      <div id="overlay" class="overlay">
-        <div class="panel">
-          <div class="eyebrow">HIGHWAY SURVIVAL</div>
-          <h1 id="overlayTitle">DON'T<br><span>CRASH!</span></h1>
-          <p id="overlayText">Dodge the traffic. How far can you go?</p>
-          <div class="car-preview"><span>🚘</span></div>
-          <button id="startBtn" class="primary">START DRIVING <b>▶</b></button>
-          <p class="hint">Drag the blue slider or use ← → keys</p>
+<header class="site-head">
+  <div class="logo-mark">CW</div>
+  <div><strong>CLASSWIZ SCIENTIFIC</strong><small>FX-991CW INSPIRED · WEB EDITION</small></div>
+  <button id="themeBtn" class="tiny-btn" title="Toggle theme">◐</button>
+</header>
+<main class="layout">
+  <section class="intro">
+    <p class="eyebrow">ADVANCED SCIENTIFIC CALCULATOR</p>
+    <h1>Math, at your<br><span>fingertips.</span></h1>
+    <p class="intro-copy">A physical-style scientific calculator experience with natural input, modes, memory and a responsive keypad.</p>
+    <div class="feature-pills"><span>DEG / RAD</span><span>ANS MEMORY</span><span>HISTORY</span><span>OFFLINE</span></div>
+  </section>
+  <section class="device-wrap">
+    <div class="device">
+      <div class="device-top">
+        <div class="device-brand"><b>CASIO</b><span>ClassWiz</span></div>
+        <div class="solar"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="model-line"><span>fx-991CW</span><span>CLASSWIZ</span></div>
+      <div class="screen-frame">
+        <div class="screen">
+          <div class="screen-status"><span id="modeLabel">Calculate</span><span><b id="angleLabel">DEG</b> <b id="memoryLabel">M</b></span></div>
+          <div id="screenContent" class="screen-content">
+            <div id="expression" class="expression">0</div>
+            <div id="result" class="result">0</div>
+          </div>
+          <div class="screen-bottom"><span id="screenHint">Input</span><span id="cursorMark">▏</span></div>
         </div>
       </div>
-      <button id="pauseBtn" class="pause" aria-label="Pause" hidden>Ⅱ</button>
-    </section>
-    <section class="controls">
-      <div class="control-label"><span>STEERING</span><span>← MOVE →</span></div>
-      <input id="steer" type="range" min="0" max="100" value="50" aria-label="Steering control">
-      <div class="control-foot"><span>LEFT</span><span>RIGHT</span></div>
-    </section>
-    <footer><span>●</span> A tiny arcade challenge <span class="footer-right">BUILT FOR THE OPEN ROAD</span></footer>
-  </main>
-  <script src="game.js"></script>
+      <div class="device-controls">
+        <button class="key key-soft" data-action="menu">MENU</button>
+        <button class="key key-soft" data-action="back">BACK</button>
+        <button class="key key-nav" data-action="up">▲</button>
+        <button class="key key-nav" data-action="down">▼</button>
+        <button class="key key-nav" data-action="left">◀</button>
+        <button class="key key-nav" data-action="right">▶</button>
+        <button class="key key-ok" data-action="exe">EXE</button>
+        <button class="key key-ac" data-action="ac">AC</button>
+        <button class="key key-del" data-action="del">DEL</button>
+      </div>
+      <div class="keypad" id="keypad">
+        <button class="key key-fn" data-insert="sin(">sin</button>
+        <button class="key key-fn" data-insert="cos(">cos</button>
+        <button class="key key-fn" data-insert="tan(">tan</button>
+        <button class="key key-fn" data-insert="√(">√</button>
+        <button class="key key-fn" data-insert="^">x<sup>□</sup></button>
+        <button class="key key-fn" data-insert="log(">log</button>
+        <button class="key key-fn" data-insert="ln(">ln</button>
+        <button class="key key-fn" data-insert="(">(</button>
+        <button class="key key-fn" data-insert=")">)</button>
+        <button class="key key-fn" data-insert="!">x!</button>
+        <button class="key key-num" data-insert="7">7</button>
+        <button class="key key-num" data-insert="8">8</button>
+        <button class="key key-num" data-insert="9">9</button>
+        <button class="key key-op" data-insert="÷">÷</button>
+        <button class="key key-op" data-insert="×">×</button>
+        <button class="key key-num" data-insert="4">4</button>
+        <button class="key key-num" data-insert="5">5</button>
+        <button class="key key-num" data-insert="6">6</button>
+        <button class="key key-op" data-insert="+">+</button>
+        <button class="key key-op" data-insert="−">−</button>
+        <button class="key key-num" data-insert="1">1</button>
+        <button class="key key-num" data-insert="2">2</button>
+        <button class="key key-num" data-insert="3">3</button>
+        <button class="key key-num" data-insert="0">0</button>
+        <button class="key key-num" data-insert=".">.</button>
+        <button class="key key-fn" data-insert="π">π</button>
+        <button class="key key-fn" data-insert="e">e</button>
+        <button class="key key-op" data-insert="Ans">Ans</button>
+        <button class="key key-op" data-insert="×10^">×10ˣ</button>
+        <button class="key key-exe" data-action="exe">EXE</button>
+      </div>
+      <div class="device-footer"><span>Natural Textbook Display</span><span>HIGH DEFINITION</span></div>
+    </div>
+    <div class="under-device">
+      <span><i class="dot green"></i> READY</span><span id="statusText">Calculator mode</span>
+    </div>
+  </section>
+  <aside class="side-panel">
+    <div class="panel-card">
+      <div class="panel-heading"><h2>Calculation history</h2><button id="clearHistory">CLEAR</button></div>
+      <div id="history" class="history"><p class="empty">Your calculations will appear here.</p></div>
+    </div>
+    <div class="panel-card quick-card">
+      <h2>Quick settings</h2>
+      <div class="setting-row"><span>Angle unit</span><div class="segmented"><button data-angle="DEG" class="selected">DEG</button><button data-angle="RAD">RAD</button><button data-angle="GRAD">GRA</button></div></div>
+      <div class="setting-row"><span>Number format</span><select id="format"><option value="normal">Normal</option><option value="fixed">Fixed (4 d.p.)</option><option value="sci">Scientific</option></select></div>
+      <div class="setting-row"><span>Thousands separator</span><label class="switch"><input type="checkbox" id="separator" checked><i></i></label></div>
+    </div>
+    <div class="panel-card note-card"><b>Keyboard support</b><p>Type numbers and operators. Press Enter to calculate, Backspace to delete, and Escape to clear.</p></div>
+  </aside>
+</main>
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle">MENU</h2><button id="modalClose">✕</button></div><div id="modalBody"></div></div></div>
+<footer class="site-foot">Independent educational project · Not affiliated with or endorsed by Casio.</footer>
+<script src="calculator.js"></script>
 </body>
 </html>
